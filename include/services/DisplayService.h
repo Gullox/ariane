@@ -17,7 +17,7 @@ private:
     String observationUnit;
 
     bool hasGrafanaValue;
-    int grafanaValue;
+    String grafanaValue;
 
     void redraw();
 
@@ -29,5 +29,5 @@ public:
 
     void showMessage(const String &line1, const String &line2);
     void showObservation(const SensorData &data);
-    void setGrafanaValue(int value);
+    void setGrafanaValue(String value);
 };

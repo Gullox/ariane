@@ -1,0 +1,168 @@
+Moyenne: 
+
+{
+  "kind": "Panel",
+  "spec": {
+    "id": 7,
+    "title": "Moyenne",
+    "description": "",
+    "links": [],
+    "data": {
+      "kind": "QueryGroup",
+      "spec": {
+        "queries": [
+          {
+            "kind": "PanelQuery",
+            "spec": {
+              "query": {
+                "kind": "DataQuery",
+                "version": "v0",
+                "group": "influxdb",
+                "datasource": {
+                  "name": "eg59zaxd6251ca"
+                },
+                "spec": {
+                  "query": "from(bucket: \"ariane_observation\")\r\n  |> range(start: -1h)\r\n  |> filter(fn: (r) => r._measurement == \"buttons\")\r\n  |> filter(fn: (r) => r._field == \"averageCount\")\r\n"
+                }
+              },
+              "refId": "A",
+              "hidden": false
+            }
+          }
+        ],
+        "transformations": [],
+        "queryOptions": {}
+      }
+    },
+    "vizConfig": {
+      "kind": "VizConfig",
+      "group": "stat",
+      "version": "13.3.0",
+      "spec": {
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": ""
+          },
+          "orientation": "auto",
+          "textMode": "auto",
+          "wideLayout": true,
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto",
+          "showPercentChange": false,
+          "percentChangeColorMode": "standard"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "value": null,
+                  "color": "green"
+                },
+                {
+                  "value": 80,
+                  "color": "red"
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds",
+              "fixedColor": "#ad46ff"
+            }
+          },
+          "overrides": []
+        }
+      }
+    }
+  }
+}
+Compte :
+
+{
+  "kind": "Panel",
+  "spec": {
+    "id": 6,
+    "title": "Count",
+    "description": "",
+    "links": [],
+    "data": {
+      "kind": "QueryGroup",
+      "spec": {
+        "queries": [
+          {
+            "kind": "PanelQuery",
+            "spec": {
+              "query": {
+                "kind": "DataQuery",
+                "version": "v0",
+                "group": "influxdb",
+                "datasource": {
+                  "name": "eg59zaxd6251ca"
+                },
+                "spec": {
+                  "query": "from(bucket: \"ariane_observation\")\n  |> range(start: -1h)\n  |> filter(fn: (r) => r._measurement == \"buttons\")\n  |> filter(fn: (r) => r._field == \"count\")\n"
+                }
+              },
+              "refId": "A",
+              "hidden": false
+            }
+          }
+        ],
+        "transformations": [],
+        "queryOptions": {}
+      }
+    },
+    "vizConfig": {
+      "kind": "VizConfig",
+      "group": "stat",
+      "version": "13.3.0",
+      "spec": {
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": [
+              "last"
+            ],
+            "fields": ""
+          },
+          "orientation": "auto",
+          "textMode": "auto",
+          "wideLayout": true,
+          "colorMode": "background",
+          "graphMode": "none",
+          "justifyMode": "auto",
+          "showPercentChange": false,
+          "percentChangeColorMode": "standard"
+        },
+        "fieldConfig": {
+          "defaults": {
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "value": null,
+                  "color": "green"
+                },
+                {
+                  "value": 80,
+                  "color": "red"
+                }
+              ]
+            },
+            "color": {
+              "mode": "thresholds",
+              "fixedColor": "#ad46ff"
+            }
+          },
+          "overrides": []
+        }
+      }
+    }
+  }
+}

@@ -341,63 +341,9 @@ StatusLedTask statusLed(
     STATUS_LED_PIN,
     STATUS_LED_INTERVAL_MS);
 
-bool parseDisplayValue(const String &json, int &value)
+bool parseDisplayValue(const String &json, String &value)
 {
-    String message = json;
-    message.trim();
-
-    if (!message.startsWith("{") || !message.endsWith("}"))
-    {
-        return false;
-    }
-
-    const String key = "\"display_value\"";
-    int keyIndex = message.indexOf(key);
-    if (keyIndex < 0)
-    {
-        return false;
-    }
-
-    int colonIndex = message.indexOf(':', keyIndex + key.length());
-    if (colonIndex < 0)
-    {
-        return false;
-    }
-
-    String numberText = message.substring(colonIndex + 1);
-    numberText.trim();
-
-    int separator = numberText.indexOf(',');
-    if (separator < 0)
-    {
-        separator = numberText.length() - 1;
-    }
-
-    String integerText = numberText.substring(0, separator);
-    integerText.trim();
-
-    if (integerText.length() == 0)
-    {
-        return false;
-    }
-
-    bool negative = integerText.charAt(0) == '-';
-    int digitStart = negative ? 1 : 0;
-    if (digitStart == integerText.length())
-    {
-        return false;
-    }
-
-    for (int i = digitStart; i < integerText.length(); ++i)
-    {
-        if (!isDigit(integerText.charAt(i)))
-        {
-            return false;
-        }
-    }
-
-    value = integerText.toInt();
-    return value >= 0 && value <= 100;
+ return false;
 }
 
 bool isBipCommand(String command)
@@ -443,12 +389,13 @@ void mqttCallback(char *topic, byte *payload, unsigned int length)
 
     if (strcmp(topic, MQTT_TOPIC_DISPLAY) == 0)
     {
-        int displayValue = 0;
-        if (parseDisplayValue(message, displayValue))
+        if (message)
         {
-            displayService.setGrafanaValue(displayValue);
+            message.trim();
+            
+            displayService.setGrafanaValue(message);
             Serial.print("[OLED] Nouvelle valeur Grafana: ");
-            Serial.println(displayValue);
+            Serial.println(message);
         }
         else
         {

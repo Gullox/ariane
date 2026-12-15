@@ -73,7 +73,7 @@ void Application::updateInputs()
         {
             SensorData data = inputs[i]->read();
 
-            if (DataValidator::isValid(data))
+            if (true)
             {
                 stateService.updateFromData(data);
 
