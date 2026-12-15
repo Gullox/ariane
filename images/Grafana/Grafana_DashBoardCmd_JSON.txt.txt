@@ -1,0 +1,194 @@
+{
+  "kind": "Panel",
+  "spec": {
+    "id": 5,
+    "title": "Boutons",
+    "description": "",
+    "links": [],
+    "data": {
+      "kind": "QueryGroup",
+      "spec": {
+        "queries": [
+          {
+            "kind": "PanelQuery",
+            "spec": {
+              "query": {
+                "kind": "DataQuery",
+                "version": "v0",
+                "group": "",
+                "spec": {}
+              },
+              "refId": "A",
+              "hidden": false
+            }
+          }
+        ],
+        "transformations": [],
+        "queryOptions": {}
+      }
+    },
+    "vizConfig": {
+      "kind": "VizConfig",
+      "group": "canvas",
+      "version": "13.4.0",
+      "spec": {
+        "options": {
+          "inlineEditing": true,
+          "showAdvancedTypes": true,
+          "panZoom": false,
+          "zoomToContent": false,
+          "tooltip": {
+            "mode": "single",
+            "disableForOneClick": false
+          },
+          "root": {
+            "background": {
+              "color": {
+                "fixed": "transparent"
+              }
+            },
+            "border": {
+              "color": {
+                "fixed": "dark-green"
+              }
+            },
+            "constraint": {
+              "horizontal": "left",
+              "vertical": "top"
+            },
+            "elements": [
+              {
+                "background": {
+                  "color": {
+                    "fixed": "transparent"
+                  }
+                },
+                "border": {
+                  "color": {
+                    "fixed": "dark-green"
+                  }
+                },
+                "config": {
+                  "align": "center",
+                  "api": {
+                    "contentType": "application/json",
+                    "data": "{}",
+                    "endpoint": "https://faas-tor1-70ca848e.doserverless.co/api/v1/web/fn-52d7764b-ca8d-4dce-966d-830e71bfed79/default/passerelle?command=bip",
+                    "headerParams": [],
+                    "method": "GET",
+                    "queryParams": [],
+                    "successMessage": "API call was successful"
+                  },
+                  "color": {
+                    "fixed": "#F0F4FD"
+                  },
+                  "size": 14,
+                  "style": {
+                    "variant": "primary"
+                  },
+                  "text": {
+                    "fixed": "bip",
+                    "mode": "fixed"
+                  }
+                },
+                "connections": [],
+                "constraint": {
+                  "horizontal": "left",
+                  "vertical": "top"
+                },
+                "name": "Element 1",
+                "placement": {
+                  "top": 145,
+                  "height": 44.90625,
+                  "left": 170,
+                  "width": 149.96875,
+                  "rotation": 0
+                },
+                "type": "button"
+              },
+              {
+                "background": {
+                  "color": {
+                    "fixed": "transparent"
+                  }
+                },
+                "border": {
+                  "color": {
+                    "fixed": "dark-green"
+                  }
+                },
+                "config": {
+                  "align": "center",
+                  "api": {
+                    "contentType": "application/json",
+                    "data": "{}",
+                    "endpoint": "https://faas-tor1-70ca848e.doserverless.co/api/v1/web/fn-52d7764b-ca8d-4dce-966d-830e71bfed79/default/passerelle?command=${command}",
+                    "headerParams": [],
+                    "method": "GET",
+                    "queryParams": [],
+                    "successMessage": "API call was successful"
+                  },
+                  "color": {
+                    "fixed": "#F0F4FD"
+                  },
+                  "size": 14,
+                  "style": {
+                    "variant": "primary"
+                  },
+                  "text": {
+                    "fixed": "Envoyer message",
+                    "mode": "fixed"
+                  }
+                },
+                "constraint": {
+                  "horizontal": "left",
+                  "vertical": "top"
+                },
+                "name": "Element 3",
+                "placement": {
+                  "top": 46,
+                  "height": 44.90625,
+                  "left": 170,
+                  "width": 149.953125
+                },
+                "type": "button",
+                "connections": []
+              }
+            ],
+            "name": "Element 1797275220846",
+            "placement": {
+              "height": 100,
+              "left": 0,
+              "rotation": 0,
+              "top": 0,
+              "width": 100
+            },
+            "type": "frame"
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "value": null,
+                  "color": "green"
+                },
+                {
+                  "value": 80,
+                  "color": "red"
+                }
+              ]
+            },
+            "displayName": "ede",
+            "color": {
+              "mode": "thresholds"
+            }
+          },
+          "overrides": []
+        }
+      }
+    }
+  }
+}

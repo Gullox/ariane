@@ -39,10 +39,10 @@ bool MqttOutput::send(const SensorData &data)
 {
     if (data.getType() == "button")
     {
-        return publishButtonEvent(
-            static_cast<int>(data.getValue()),
-            data.getTimestamp());
+        return publishButtonEvent( data.getUnit(), data.getValue(), data.getTimestamp());
     }
+
+    
 
     if (data.getType() == "temperature")
     {
@@ -81,16 +81,17 @@ bool MqttOutput::send(const SensorData &data)
     return mqttService.publish(topic, payload);
 }
 
-bool MqttOutput::publishButtonEvent(int buttonNumber, unsigned long uptimeMs)
+bool MqttOutput::publishButtonEvent(String count, float averageCount, unsigned long uptimeMs)
 {
-    if (buttonNumber != 1 && buttonNumber != 2)
-    {
-        return false;
-    }
-
-    String payload = "{\"device\":\"" MQTT_CLIENT_ID "\",\"button\":";
-    payload += String(buttonNumber);
-    payload += ",\"event\":\"pressed\",\"uptime_ms\":";
+    
+//ici
+    String payload = "{\"device\":\"" MQTT_CLIENT_ID "\",\"count\":";
+    payload += count;
+    payload += ",\"window_ms\":";
+    payload += "5000";
+    payload += ",\"average\":\"";
+    payload += averageCount;
+    payload += "\",\"uptime_ms\":";
     payload += String(uptimeMs);
     payload += "}";
 

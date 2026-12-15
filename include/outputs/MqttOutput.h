@@ -25,7 +25,7 @@ public:
     void begin(MqttCallback callback);
     void update();
     bool send(const SensorData &data) override;
-    bool publishButtonEvent(int buttonNumber, unsigned long uptimeMs);
+    bool publishButtonEvent(String count, float averageCount, unsigned long uptimeMs);
     String getName() const override;
     bool publishAck(const String &ack);
 };

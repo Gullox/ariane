@@ -1,0 +1,15 @@
+Dans cette revue de code je vais uniquement aborder les erreurs que j'ai effectué lors du formatif.
+
+- Mauvaise utilisation de SensorData
+J'ai envoyé le compte dans le unit type de sensor data pour sauvé du temps.
+Une meilleure approche aurait été de modifier sensorData ou de crée un nouveau type de données
+
+
+- Conservation des topics du formatif
+Pour sauver du temps j'ai conservé les même topic que pour le formatif
+donc les topic ne représente pas vraiment le sujet qu'il devrait
+il faudrait donc les modifier
+
+- message json non parsé
+je n'ai pas eu le temps de parser le message json, il s'affiche donc au complet sur l'OLED.
+Il faudrait donc corriger cela

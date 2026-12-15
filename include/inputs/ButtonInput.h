@@ -10,9 +10,13 @@ private:
     uint8_t button2Pin;
     unsigned long debounceMs;
     unsigned long lastEventMs;
+    unsigned long lastEventMsCount;
+    float averageCountPerSecond;
     bool button1Previous;
     bool button2Previous;
     int detectedButton;
+    int count;
+    int sentCount;
 
 public:
     ButtonInput(
